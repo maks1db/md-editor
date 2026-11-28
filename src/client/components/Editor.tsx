@@ -2,9 +2,10 @@ import { useEffect, useMemo, type RefObject } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { markdown } from "@codemirror/lang-markdown";
 import { languages } from "@codemirror/language-data";
-import { EditorView } from "@codemirror/view";
+import { EditorView, keymap } from "@codemirror/view";
 import { oneDark } from "@codemirror/theme-one-dark";
 import type { TextTab } from "../editor-types";
+import { runMarkdownAction } from "../markdown-actions";
 
 interface EditorProps {
   tab: TextTab;
@@ -17,7 +18,16 @@ interface EditorProps {
 export function Editor({ tab, dark, editorRef, onChange, onScroll }: EditorProps) {
   const extensions = useMemo(
     () => [
-      ...(tab.fileType === "markdown" ? [markdown({ codeLanguages: languages })] : []),
+      ...(tab.fileType === "markdown"
+        ? [
+            markdown({ codeLanguages: languages }),
+            keymap.of([
+              { key: "Mod-b", run: (view) => runMarkdownAction(view, "bold") },
+              { key: "Mod-i", run: (view) => runMarkdownAction(view, "italic") },
+              { key: "Mod-Shift-x", run: (view) => runMarkdownAction(view, "strikethrough") },
+            ]),
+          ]
+        : []),
       EditorView.lineWrapping,
       EditorView.domEventHandlers({
         scroll: (_event, view) => onScroll(view),

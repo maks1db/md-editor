@@ -7,6 +7,7 @@ import type { EditorTab, LayoutMode } from "../editor-types";
 import { Editor } from "./Editor";
 import { MarkdownPreview } from "./MarkdownPreview";
 import { IconButton } from "./IconButton";
+import { MarkdownToolbar } from "./MarkdownToolbar";
 
 interface WorkspaceProps {
   tab?: EditorTab;
@@ -88,29 +89,32 @@ export function Workspace({
   return (
     <main className="workspace">
       {isMarkdown && (
-        <div className="workspace-toolbar">
-          <div className="segmented-control" aria-label="Режим просмотра">
-            <IconButton
-              label="Только редактор"
-              active={layout === "editor"}
-              onClick={() => onLayoutChange("editor")}
-            >
-              <PencilLine size={16} />
-            </IconButton>
-            <IconButton
-              label="Разделённый режим"
-              active={layout === "split"}
-              onClick={() => onLayoutChange("split")}
-            >
-              <Columns2 size={16} />
-            </IconButton>
-            <IconButton
-              label="Только предпросмотр"
-              active={layout === "preview"}
-              onClick={() => onLayoutChange("preview")}
-            >
-              <Eye size={16} />
-            </IconButton>
+        <div className="markdown-toolbar">
+          <MarkdownToolbar editorRef={editorRef} disabled={mode === "preview"} />
+          <div className="workspace-toolbar">
+            <div className="segmented-control" aria-label="Режим просмотра">
+              <IconButton
+                label="Только редактор"
+                active={layout === "editor"}
+                onClick={() => onLayoutChange("editor")}
+              >
+                <PencilLine size={16} />
+              </IconButton>
+              <IconButton
+                label="Разделённый режим"
+                active={layout === "split"}
+                onClick={() => onLayoutChange("split")}
+              >
+                <Columns2 size={16} />
+              </IconButton>
+              <IconButton
+                label="Только предпросмотр"
+                active={layout === "preview"}
+                onClick={() => onLayoutChange("preview")}
+              >
+                <Eye size={16} />
+              </IconButton>
+            </div>
           </div>
         </div>
       )}
