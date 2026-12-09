@@ -3,6 +3,7 @@ import { MotionConfig } from "motion/react";
 import { createApi } from "../api";
 import type { EditorConfig, FileNode } from "../../shared/types.js";
 import { isDirty } from "../editor-types";
+import { useCloseWarning } from "../hooks/useCloseWarning";
 import { useEditorPreferences } from "../hooks/useEditorPreferences";
 import { useEditorTabs } from "../hooks/useEditorTabs";
 import { useFileEvents } from "../hooks/useFileEvents";
@@ -37,6 +38,7 @@ export function EditorApplication({ config }: { config: EditorConfig }) {
     tabsRef,
     activePath,
     activeTab,
+    hasDirty,
     setActivePath,
     openFile,
     saveFile,
@@ -47,6 +49,7 @@ export function EditorApplication({ config }: { config: EditorConfig }) {
     resolveConflict,
     handleFileEvent,
   } = useEditorTabs({ api, rootPath: config.rootPath, autoSave, notify });
+  useCloseWarning({ hasDirty, notify });
 
   const refreshTree = useCallback(async () => {
     try {

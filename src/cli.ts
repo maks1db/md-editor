@@ -18,6 +18,12 @@ const packageJson = JSON.parse(
   readFileSync(new URL("../package.json", import.meta.url), "utf8"),
 ) as { version: string };
 
+function clickableLink(url: string): string {
+  if (!process.stdout.isTTY || process.env.TERM === "dumb") return url;
+  const escape = String.fromCharCode(27);
+  return `${escape}]8;;${url}${escape}\\${url}${escape}]8;;${escape}\\`;
+}
+
 function help(): void {
   console.log(`MD Editor ${packageJson.version}
 
@@ -103,7 +109,7 @@ async function start() {
   const url = `http://127.0.0.1:${address.port}`;
   console.log(`\nMD Editor ${packageJson.version}`);
   console.log(`Папка: ${root}`);
-  console.log(`Адрес: ${url}`);
+  console.log(`Открыть редактор: ${clickableLink(url)}`);
   console.log("Для остановки нажмите Ctrl+C\n");
   if (args.shouldOpen) {
     try {

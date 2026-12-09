@@ -191,11 +191,6 @@ export function useEditorTabs({ api, rootPath, autoSave, notify }: EditorTabsOpt
 
   useEffect(() => {
     void api.setDirty(hasDirty).catch(() => undefined);
-    const beforeUnload = (event: BeforeUnloadEvent) => {
-      if (hasDirty) event.preventDefault();
-    };
-    window.addEventListener("beforeunload", beforeUnload);
-    return () => window.removeEventListener("beforeunload", beforeUnload);
   }, [api, hasDirty]);
 
   const closeNow = useCallback((path: string) => {
